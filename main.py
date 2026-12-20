@@ -25,10 +25,10 @@ def create_task():
     
     if data.get("code") == 0:
         task_id = data["data"]["task_id"]
-        print(f"✅ Задача создана. ID: {task_id}")
+        print(f"Задача создана. ID: {task_id}")
         return task_id
     else:
-        print(f"❌ Ошибка создания задачи: {data}")
+        print(f"Ошибка создания задачи: {data}")
         return None
 
 def check_status(task_id):
@@ -37,27 +37,27 @@ def check_status(task_id):
     return response.json()
 
 def download_model(model_url, filename="result.glb"):
-    print(f"⬇️ Скачиваем модель в {filename}...")
+    print(f"Скачиваем модель в {filename}...")
     with requests.get(model_url, stream=True) as r:
         r.raise_for_status()
         with open(filename, 'wb') as f:
             for chunk in r.iter_content(chunk_size=8192):
                 f.write(chunk)
-    print("🎉 Готово! Модель сохранена.")
+    print("Готово! Модель сохранена.")
 
 def main():
     task_id = create_task()
     if not task_id:
         return
 
-    print("⏳ Ожидаем завершения генерации (это займет 10-30 секунд)...")
+    print("Ожидаем завершения генерации (это займет 10-30 секунд)...")
     
     while True:
         time.sleep(5)
         status_data = check_status(task_id)
         
         if status_data.get("code") != 0:
-            print(f"❌ Ошибка при проверке статуса: {status_data}")
+            print(f"Ошибка при проверке статуса: {status_data}")
             break
             
         task_status = status_data["data"]["status"]
@@ -67,10 +67,10 @@ def main():
             download_model(model_url)
             break
         elif task_status == "failed":
-            print("❌ Генерация провалилась. Проверь картинку или баланс.")
+            print("Генерация провалилась. Проверь картинку или баланс.")
             break
         else:
-            print(f"⏳ Статус: {task_status}... ждем дальше.")
+            print(f"Статус: {task_status}... ждем дальше.")
 
 if __name__ == "__main__":
     main()
