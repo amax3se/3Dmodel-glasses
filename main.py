@@ -3,7 +3,7 @@ import base64
 import time
 
 def main():
-    with open("my_photo.jpg", "rb") as f:  # encoding image
+    with open("assets/my_photo.jpg", "rb") as f:  # encoding image
         image_data = base64.b64encode(f.read()).decode()
 
     request_data = {
