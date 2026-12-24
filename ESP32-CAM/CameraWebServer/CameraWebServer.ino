@@ -3,9 +3,6 @@
 #include <WiFi.h>
 #include "board_config.h"
 
-// ===========================
-// Enter your WiFi credentials
-// ===========================
 #include "secrets.h"
 
 void startCameraServer();

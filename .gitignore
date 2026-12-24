@@ -4,6 +4,7 @@
 .DS_Store
 .history/
 .workspaceStorage/
+assets/captured_photos
 
 # PyCharm / JetBrains
 # JetBrains specific template is maintained in a separate JetBrains.gitignore
